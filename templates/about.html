@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Smart Waste Classification System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="nav-brand">
+                <span class="nav-logo">SWCS</span>
+                <span class="nav-title">Smart Waste Classification</span>
+            </a>
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('classify_page') }}" class="nav-link">Classify</a>
+                <a href="{{ url_for('about') }}" class="nav-link active">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container">
+            <h1 class="page-title">About This Project</h1>
+
+            <div class="about-content">
+                <div class="about-card">
+                    <h3>Project Overview</h3>
+                    <p>
+                        The Smart Waste Classification System is a deep learning-based
+                        web application that classifies images of waste items into seven
+                        categories: Plastic, Paper, Glass, Metal, Organic Waste, Cardboard,
+                        and E-Waste. It helps users understand how to properly dispose of
+                        and recycle different types of waste.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <h3>How It Works</h3>
+                    <p>
+                        The system uses a Convolutional Neural Network (CNN) built with
+                        transfer learning on MobileNetV2 — a lightweight pretrained model
+                        from Google. When you upload an image, the Flask backend
+                        preprocesses it, passes it through the trained model, and displays
+                        the predicted category along with disposal recommendations.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <h3>Technologies Used</h3>
+                    <ul class="tech-list">
+                        <li><strong>Python</strong> &mdash; Programming language</li>
+                        <li><strong>TensorFlow / Keras</strong> &mdash; Deep learning framework</li>
+                        <li><strong>MobileNetV2</strong> &mdash; Pretrained CNN for transfer learning</li>
+                        <li><strong>Flask</strong> &mdash; Web backend framework</li>
+                        <li><strong>HTML, CSS, JavaScript</strong> &mdash; Frontend</li>
+                        <li><strong>Pillow / NumPy</strong> &mdash; Image processing</li>
+                    </ul>
+                </div>
+
+                <div class="about-card">
+                    <h3>Prediction Pipeline</h3>
+                    <ol class="pipeline-list">
+                        <li>User uploads an image on the classification page</li>
+                        <li>Flask receives the file and validates the format</li>
+                        <li>The image is resized to 224&times;224 pixels and normalized</li>
+                        <li>The preprocessed image is fed to the trained Keras model</li>
+                        <li>The model outputs a probability for each waste category</li>
+                        <li>The highest probability class is shown as the prediction</li>
+                        <li>The result page displays the category, confidence, and disposal tips</li>
+                    </ol>
+                </div>
+
+                <div class="about-card">
+                    <h3>Waste Categories</h3>
+                    <div class="about-categories">
+                        <span class="tag" style="--tag-color: #2563eb;">Plastic</span>
+                        <span class="tag" style="--tag-color: #0891b2;">Paper</span>
+                        <span class="tag" style="--tag-color: #0d9488;">Glass</span>
+                        <span class="tag" style="--tag-color: #64748b;">Metal</span>
+                        <span class="tag" style="--tag-color: #16a34a;">Organic</span>
+                        <span class="tag" style="--tag-color: #a16207;">Cardboard</span>
+                        <span class="tag" style="--tag-color: #dc2626;">E-Waste</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-cta">
+                <a href="{{ url_for('classify_page') }}" class="btn btn-primary btn-large">Try It Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Smart Waste Classification System &mdash; A Deep Learning Project</p>
+            <p class="footer-sub">Built with TensorFlow, Keras, and Flask</p>
+        </div>
+    </footer>
+
+</body>
+</html>

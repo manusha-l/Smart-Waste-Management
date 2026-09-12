@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result - Smart Waste Classification System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="nav-brand">
+                <span class="nav-logo">SWCS</span>
+                <span class="nav-title">Smart Waste Classification</span>
+            </a>
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('classify_page') }}" class="nav-link active">Classify</a>
+                <a href="{{ url_for('about') }}" class="nav-link">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Result Section -->
+    <section class="result-section">
+        <div class="container">
+            <h1 class="page-title">Classification Result</h1>
+            <p class="page-subtitle">Here is what the AI model identified from your image.</p>
+
+            <div class="result-grid">
+
+                <!-- Left: Uploaded Image -->
+                <div class="result-image-card">
+                    <h3 class="card-label">Uploaded Image</h3>
+                    <div class="result-image-wrapper">
+                        <img src="{{ url_for('serve_upload', filename=image_filename) }}" alt="Uploaded waste item" />
+                    </div>
+                </div>
+
+                <!-- Right: Prediction Details -->
+                <div class="result-details-card" style="--accent-color: {{ color }};">
+                    <div class="prediction-header">
+                        <div class="prediction-badge" style="background-color: {{ color }};">
+                            {{ predicted_category }}
+                        </div>
+                        <div class="confidence-display">
+                            <span class="confidence-label">Confidence</span>
+                            <span class="confidence-value">{{ confidence }}%</span>
+                        </div>
+                    </div>
+
+                    <!-- Confidence bar -->
+                    <div class="confidence-bar-container">
+                        <div class="confidence-bar" style="width: {{ confidence }}%; background-color: {{ color }};"></div>
+                    </div>
+
+                    <!-- Top-3 predictions -->
+                    {% if top3 and top3|length > 1 %}
+                    <div class="top3-section">
+                        <h4>All Predictions</h4>
+                        <div class="top3-list">
+                            {% for pred in top3 %}
+                            <div class="top3-item {{ 'active' if loop.first else '' }}">
+                                <span class="top3-name">{{ pred.name }}</span>
+                                <div class="top3-bar-container">
+                                    <div class="top3-bar" style="width: {{ pred.confidence }}%; background-color: {{ color if loop.first else '#cbd5e1' }};"></div>
+                                </div>
+                                <span class="top3-percent">{{ pred.confidence }}%</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Description -->
+                    <div class="info-block">
+                        <h4>About This Waste Type</h4>
+                        <p>{{ description }}</p>
+                    </div>
+
+                    <!-- Disposal Method -->
+                    <div class="info-block info-block-disposal">
+                        <h4>Recommended Disposal Method</h4>
+                        <p>{{ disposal }}</p>
+                    </div>
+
+                    <!-- Recycling Suggestion -->
+                    <div class="info-block info-block-recycling">
+                        <h4>Recycling Suggestion</h4>
+                        <p>{{ recycling }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="result-actions">
+                <a href="{{ url_for('classify_page') }}" class="btn btn-primary btn-large">
+                    Classify Another Image
+                </a>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                    Back to Home
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Smart Waste Classification System &mdash; A Deep Learning Project</p>
+            <p class="footer-sub">Built with TensorFlow, Keras, and Flask</p>
+        </div>
+    </footer>
+
+</body>
+</html>

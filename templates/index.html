@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Waste Classification System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="nav-brand">
+                <span class="nav-logo">SWCS</span>
+                <span class="nav-title">Smart Waste Classification</span>
+            </a>
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('classify_page') }}" class="nav-link">Classify</a>
+                <a href="{{ url_for('about') }}" class="nav-link">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">AI-Powered Waste Management</div>
+            <h1 class="hero-title">Smart Waste<br>Classification System</h1>
+            <p class="hero-description">
+                Upload a photo of any waste item and our deep learning model will
+                classify it into the correct category — helping you dispose of waste
+                responsibly and recycle more effectively.
+            </p>
+            <a href="{{ url_for('classify_page') }}" class="btn btn-primary btn-large">
+                Start Classification
+            </a>
+        </div>
+        <div class="hero-visual">
+            <div class="recycle-emblem">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="48" stroke="#16a34a" stroke-width="3" fill="#f0fdf4"/>
+                    <g fill="#16a34a">
+                        <path d="M50 18 L40 35 L46 35 L46 50 L54 50 L54 35 L60 35 Z"/>
+                        <path d="M78 58 L62 52 L65 58 L52 66 L56 73 L69 65 L72 71 Z"/>
+                        <path d="M22 58 L38 52 L35 58 L48 66 L44 73 L31 65 L28 71 Z"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Waste Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Waste Categories We Detect</h2>
+            <p class="section-subtitle">The model classifies images into seven common waste types</p>
+            <div class="categories-grid">
+                <div class="category-card" style="--cat-color: #2563eb;">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 48 48" fill="none"><rect x="16" y="10" width="16" height="30" rx="3" stroke="#2563eb" stroke-width="2.5"/><path d="M20 10 V7 h8 v3" stroke="#2563eb" stroke-width="2.5"/></svg>
+                    </div>
+                    <h3>Plastic</h3>
+                    <p>Bottles, containers, packaging</p>
+                </div>
+                <div class="category-card" style="--cat-color: #0891b2;">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 48 48" fill="none"><rect x="12" y="10" width="24" height="30" rx="2" stroke="#0891b2" stroke-width="2.5"/><line x1="16" y1="18" x2="32" y2="18" stroke="#0891b2" stroke-width="2"/><line x1="16" y1="24" x2="28" y2="24" stroke="#0891b2" stroke-width="2"/></svg>
+                    </div>
+                    <h3>Paper</h3>
+                    <p>Newspapers, office paper, bags</p>
+                </div>
+                <div class="category-card" style="--cat-color: #0d9488;">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 48 48" fill="none"><path d="M18 10 h12 v6 l4 4 v18 a2 2 0 0 1-2 2 H16 a2 2 0 0 1-2-2 V20 l4-4 Z" stroke="#0d9488" stroke-width="2.5"/></svg>
+                    </div>
+                    <h3>Glass</h3>
+                    <p>Bottles, jars, glassware</p>
+                </div>
+                <div class="category-card" style="--cat-color: #64748b;">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 48 48" fill="none"><rect x="16" y="10" width="16" height="30" rx="2" stroke="#64748b" stroke-width="2.5"/><line x1="16" y1="20" x2="32" y2="20" stroke="#64748b" stroke-width="2"/></svg>
+                    </div>
+                    <h3>Metal</h3>
+                    <p>Cans, foil, scrap metal</p>
+                </div>
+                <div class="category-card" style="--cat-color: #16a34a;">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 48 48" fill="none"><path d="M24 38 C24 22 14 16 10 14 C10 24 16 34 24 38 Z" stroke="#16a34a" stroke-width="2.5"/><path d="M24 38 C24 26 32 22 38 20 C38 30 32 36 24 38 Z" stroke="#16a34a" stroke-width="2.5"/></svg>
+                    </div>
+                    <h3>Organic Waste</h3>
+                    <p>Food scraps, peels, trimmings</p>
+                </div>
+                <div class="category-card" style="--cat-color: #a16207;">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 48 48" fill="none"><rect x="10" y="16" width="28" height="22" rx="1" stroke="#a16207" stroke-width="2.5"/><path d="M10 16 L24 8 L38 16" stroke="#a16207" stroke-width="2.5"/></svg>
+                    </div>
+                    <h3>Cardboard</h3>
+                    <p>Boxes, packaging, cartons</p>
+                </div>
+                <div class="category-card" style="--cat-color: #dc2626;">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 48 48" fill="none"><rect x="14" y="10" width="20" height="28" rx="3" stroke="#dc2626" stroke-width="2.5"/><circle cx="24" cy="34" r="2" fill="#dc2626"/></svg>
+                    </div>
+                    <h3>E-Waste</h3>
+                    <p>Phones, chargers, electronics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Upload Image</h3>
+                    <p>Select a clear photo of the waste item you want to classify.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>AI Analysis</h3>
+                    <p>Our MobileNetV2 deep learning model analyzes the image and identifies the waste type.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Get Results</h3>
+                    <p>See the predicted category, confidence score, and proper disposal recommendations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Smart Waste Classification System &mdash; A Deep Learning Project</p>
+            <p class="footer-sub">Built with TensorFlow, Keras, and Flask</p>
+        </div>
+    </footer>
+
+</body>
+</html>

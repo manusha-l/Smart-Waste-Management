@@ -1,0 +1,19 @@
+# Smart Waste Classification System - Python Dependencies
+# Install with: pip install -r requirements.txt
+#
+# Requires Python 3.9 - 3.11 (TensorFlow 2.16 does not support Python 3.12+)
+# On Windows, Python 3.10 is recommended for best compatibility.
+
+# Web framework
+Flask==3.0.3
+Werkzeug==3.0.3
+
+# Deep learning
+tensorflow==2.16.1
+
+# Image processing
+Pillow==10.3.0
+numpy==1.26.4
+
+# OpenCV (optional, useful for advanced image processing)
+opencv-python-headless==4.10.0.84

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classify Waste - Smart Waste Classification System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="nav-brand">
+                <span class="nav-logo">SWCS</span>
+                <span class="nav-title">Smart Waste Classification</span>
+            </a>
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('classify_page') }}" class="nav-link active">Classify</a>
+                <a href="{{ url_for('about') }}" class="nav-link">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-container">
+                {% for message in messages %}
+                    <div class="flash-message flash-error">
+                        <span class="flash-icon">!</span>
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Classification Page -->
+    <section class="classify-section">
+        <div class="container">
+            <h1 class="page-title">Classify Your Waste</h1>
+            <p class="page-subtitle">Upload a clear image of a waste item and click "Classify Waste" to identify its category.</p>
+
+            <div class="upload-card">
+                <form id="classifyForm" action="{{ url_for('predict') }}" method="POST" enctype="multipart/form-data">
+
+                    <!-- Drag-and-drop area -->
+                    <div class="upload-zone" id="uploadZone">
+                        <div class="upload-zone-content" id="uploadPlaceholder">
+                            <div class="upload-icon">
+                                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M32 44 V20 M22 30 L32 20 L42 30" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="12" y="44" width="40" height="10" rx="3" stroke="#16a34a" stroke-width="3"/>
+                                </svg>
+                            </div>
+                            <h3>Drag &amp; drop an image here</h3>
+                            <p>or click to browse</p>
+                            <p class="upload-formats">JPG, JPEG, PNG, WEBP &mdash; Max 16 MB</p>
+                        </div>
+                        <div class="upload-preview" id="uploadPreview" style="display: none;">
+                            <img id="previewImg" src="" alt="Preview" />
+                            <button type="button" class="remove-preview" id="removePreview">
+                                <svg viewBox="0 0 24 24" fill="none"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+                            </button>
+                        </div>
+                        <input type="file" name="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp" hidden />
+                    </div>
+
+                    <div class="upload-actions">
+                        <button type="submit" class="btn btn-primary btn-large" id="classifyBtn" disabled>
+                            Classify Waste
+                        </button>
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- Tips -->
+            <div class="tips-card">
+                <h3>Tips for Best Results</h3>
+                <ul class="tips-list">
+                    <li>Use a well-lit, clear photo of a single waste item</li>
+                    <li>Center the item in the frame and fill most of the image</li>
+                    <li>Avoid blurry or heavily angled photos</li>
+                    <li>Make sure the item is the main subject with minimal background clutter</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Smart Waste Classification System &mdash; A Deep Learning Project</p>
+            <p class="footer-sub">Built with TensorFlow, Keras, and Flask</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
